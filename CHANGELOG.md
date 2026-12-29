@@ -1,5 +1,11 @@
 # OAuth 2.0 Client Changelog
 
+## 2.10.1
+
+\_Released: 2026-12-29
+
+- Reinstate Guzzle v7 to allow a wider range of users to upgrade to the 2.10.x branch
+
 ## 2.10.0
 
 _Released: 2026-11-20_
