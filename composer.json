@@ -8,8 +8,8 @@
   "require": {
     "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0",
     "ext-json": "*",
-    "guzzlehttp/guzzle": "^8.5.2",
-    "guzzlehttp/psr7": "^3.5.1"
+    "guzzlehttp/guzzle": "^7.19.1 || ^8.8.1",
+    "guzzlehttp/psr7": "^2.13.4 || ^3.5.1"
   },
   "require-dev": {
     "mockery/mockery": "^1.6.15",
