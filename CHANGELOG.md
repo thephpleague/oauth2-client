@@ -2,9 +2,9 @@
 
 ## 2.10.1
 
-\_Released: 2026-12-29
+_Released: 2026-12-29_
 
-- Reinstate Guzzle v7 to allow a wider range of users to upgrade to the 2.10.x branch
+- Reinstate Guzzle v7 to allow a wider range of users to upgrade to the 2.10.x branch https://github.com/thephpleague/oauth2-client/pull/1132
 
 ## 2.10.0
 
