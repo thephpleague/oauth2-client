@@ -773,7 +773,6 @@ class AbstractProviderTest extends TestCase
         $class = new ReflectionClass($class);
         $method = $class->getMethod($name);
 
-        $method->setAccessible(true);
         return $method;
     }
 
@@ -985,7 +984,6 @@ class AbstractProviderTest extends TestCase
 
         $reflectedProvider = new \ReflectionObject($provider);
         $getTokenId = $reflectedProvider->getMethod('getTokenId');
-        $getTokenId->setAccessible(true);
 
         $url = $provider->getResourceOwnerDetailsUrl($token);
         $tokenId = $getTokenId->invoke($provider, $token);
