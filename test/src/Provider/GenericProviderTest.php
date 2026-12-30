@@ -67,7 +67,6 @@ class GenericProviderTest extends TestCase
 
         foreach ($options as $key => $expected) {
             $property = new ReflectionProperty(GenericProvider::class, $key);
-            $property->setAccessible(true);
 
             $this->assertEquals($expected, $property->getValue($provider));
         }
@@ -80,19 +79,15 @@ class GenericProviderTest extends TestCase
         $reflection = new ReflectionClass(get_class($provider));
 
         $getAccessTokenMethod = $reflection->getMethod('getAccessTokenMethod');
-        $getAccessTokenMethod->setAccessible(true);
         $this->assertEquals($options['accessTokenMethod'], $getAccessTokenMethod->invoke($provider));
 
         $getAccessTokenResourceOwnerId = $reflection->getMethod('getAccessTokenResourceOwnerId');
-        $getAccessTokenResourceOwnerId->setAccessible(true);
         $this->assertEquals($options['accessTokenResourceOwnerId'], $getAccessTokenResourceOwnerId->invoke($provider));
 
         $getScopeSeparator = $reflection->getMethod('getScopeSeparator');
-        $getScopeSeparator->setAccessible(true);
         $this->assertEquals($options['scopeSeparator'], $getScopeSeparator->invoke($provider));
 
         $getPkceMethod = $reflection->getMethod('getPkceMethod');
-        $getPkceMethod->setAccessible(true);
         $this->assertEquals($options['pkceMethod'], $getPkceMethod->invoke($provider));
     }
 
@@ -135,7 +130,6 @@ class GenericProviderTest extends TestCase
         $reflection = new ReflectionClass(get_class($provider));
 
         $checkResponse = $reflection->getMethod('checkResponse');
-        $checkResponse->setAccessible(true);
 
         $this->assertNull($checkResponse->invokeArgs($provider, [$response, []]));
     }
@@ -162,7 +156,6 @@ class GenericProviderTest extends TestCase
         $reflection = new ReflectionClass(get_class($provider));
 
         $checkResponse = $reflection->getMethod('checkResponse');
-        $checkResponse->setAccessible(true);
 
         $this->expectException(IdentityProviderException::class);
 
