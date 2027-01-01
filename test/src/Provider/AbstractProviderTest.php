@@ -602,6 +602,25 @@ class AbstractProviderTest extends TestCase
         $this->assertContains('Bearer abc', $header);
     }
 
+    public function testAuthenticatedRequestCallerHeaderReplacesProviderHeader()
+    {
+        $provider = new MockProvider();
+        $token = new AccessToken(['access_token' => 'abc', 'expires_in' => 3600]);
+
+        $request = $provider->getAuthenticatedRequest('GET', 'https://api.example.com/v1/test', $token, [
+            'headers' => ['Authorization' => 'Bearer caller'],
+        ]);
+        $this->assertSame(['Bearer caller'], $request->getHeader('Authorization'));
+
+        // Header names are case-insensitive, so a differently-cased
+        // caller header must replace the provider default as well.
+        $request = $provider->getAuthenticatedRequest('GET', 'https://api.example.com/v1/test', $token, [
+            'headers' => ['authorization' => 'Bearer caller', 'Accept' => 'application/json'],
+        ]);
+        $this->assertSame(['Bearer caller'], $request->getHeader('Authorization'));
+        $this->assertSame(['application/json'], $request->getHeader('Accept'));
+    }
+
     public static function getAccessTokenMethodProvider()
     {
         return [

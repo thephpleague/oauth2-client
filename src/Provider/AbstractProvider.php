@@ -697,7 +697,17 @@ abstract class AbstractProvider
             'headers' => $this->getHeaders($token),
         ];
 
-        $options = array_merge_recursive($defaults, $options);
+        if (!empty($options['headers']) && is_array($options['headers'])) {
+            foreach (array_keys($options['headers']) as $name) {
+                foreach (array_keys($defaults['headers']) as $defaultName) {
+                    if (strcasecmp((string) $name, (string) $defaultName) === 0) {
+                        unset($defaults['headers'][$defaultName]);
+                    }
+                }
+            }
+        }
+
+        $options = array_replace_recursive($defaults, $options);
         $factory = $this->getRequestFactory();
 
         return $factory->getRequestWithOptions($method, $url, $options);
